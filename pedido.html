@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuevo pedido · Portal de andamios – Insumos y Obras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="assets/app.js" defer></script>
+</head>
+<body data-role="ingeniero" data-page="pedido">
+<div class="demo-banner">Prototipo para validación · los datos se guardan solo en este navegador</div>
+<div class="app">
+<aside class="side"></aside>
+<main><div class="wrap">
+<header class="head"><div><div class="eyebrow">Pedidos · Ingeniero</div><h1>Nuevo pedido de andamio</h1></div>
+<div style="font-size:14px;color:#52525B">Al enviarlo, Administración recibe un aviso en el celular.</div></header>
+<div class="row">
+<section class="grow" style="display:flex;flex-direction:column;gap:24px" aria-label="Datos y elementos del pedido">
+<div class="card pad fields">
+<label class="f">Obra<select id="obra"></select></label>
+<label class="f">Tipo de movimiento<select id="tipo"><option>Entrega en obra</option><option>Devolución a bodega</option><option>Devolución por daño</option></select></label>
+<label class="f">Fecha requerida<input id="fecha" type="date" value="2026-12-10"></label>
+<label class="f">Recibe en obra<input type="text" placeholder="Nombre y teléfono"></label>
+</div>
+<div class="card"><div class="bar"><h2>Elementos</h2><a href="cotizar.html" class="b" style="font-size:14px">Calcular por medidas</a></div>
+<div class="tbl-box"><table style="min-width:420px"><thead><tr><th>Código</th><th>Elemento</th><th class="r">Cantidad</th></tr></thead><tbody id="items"></tbody></table></div></div>
+<label class="f">Observaciones<textarea rows="3" placeholder="Ej.: entregar por la portería de la calle 10, piso 3"></textarea></label>
+</section>
+<aside class="aside" aria-label="Resumen">
+<div class="dark"><div class="muted" style="font-size:13px">Resumen del pedido</div>
+<div style="display:flex;align-items:baseline;gap:10px"><span class="num" id="sum-n" style="font-size:48px;font-weight:700;line-height:1">0</span><span id="sum-refs" style="color:#D4D4D8"></span></div>
+<div id="sum-info" style="font-size:14px;line-height:1.6;color:#D4D4D8"></div>
+<button id="enviar" class="btn primary" type="button">Enviar pedido</button>
+<div class="muted" style="font-size:12px;line-height:1.5">Queda pendiente hasta que Administración lo apruebe y genere la remisión.</div></div>
+<div id="mis-pedidos" class="card pad"><h2 style="font-size:17px;margin-bottom:8px">Mis pedidos recientes</h2><div id="recent"></div></div>
+</aside></div>
+</div></main>
+</div>
+</body>
+</html>

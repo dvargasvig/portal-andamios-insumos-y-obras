@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cotizar andamio · Portal de andamios – Insumos y Obras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="assets/app.js" defer></script>
+</head>
+<body data-role="ingeniero" data-page="cotizar">
+<div class="demo-banner">Prototipo para validación · los datos se guardan solo en este navegador</div>
+<div class="app">
+<aside class="side"></aside>
+<main><div class="wrap">
+<header><div class="eyebrow">Cotización rápida · valores aproximados</div><h1>¿Cuánto me sale el andamio?</h1>
+<p class="lead">Escribe las medidas y los días. El portal arma el despiece con los precios vigentes.</p></header>
+<div class="card pad fields">
+<label class="f">Largo (m)<input id="largo" type="number" min="0.5" step="0.1" value="3"></label>
+<label class="f">Ancho (m)<input id="ancho" type="number" min="0.5" step="0.1" value="3"></label>
+<label class="f">Altura de trabajo (m)<input id="altura" type="number" min="1" step="0.5" value="4"></label>
+<label class="f">Días de alquiler<input id="dias" type="number" min="1" step="1" value="120"></label>
+<label class="f">Apoyo<select id="apoyo"><option value="fija">Base fija</option><option value="ruedas">Con ruedas</option></select></label>
+</div>
+<div class="row">
+<section class="grow card" aria-label="Despiece"><div class="bar" style="display:block"><h2>Despiece</h2><div id="resumen" style="font-size:13px;color:#52525B;margin-top:4px"></div></div>
+<div class="tbl-box"><table style="min-width:420px"><thead><tr><th>Elemento</th><th class="r">Cantidad</th><th class="r">Valor día</th><th class="r">Por día</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<aside class="aside"><div class="dark">
+<div class="muted" style="font-size:13px">Valor aproximado por <span id="k-dias"></span> días</div>
+<div class="num" id="k-total" style="font-size:44px;font-weight:700;line-height:1"></div>
+<div style="font-size:13px;color:#D4D4D8">IVA 19 % incluido</div>
+<div style="border-top:1px solid #3F3F46;padding-top:12px;display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:14px">
+<span class="muted">Por día</span><span id="k-dia"></span><span class="muted">Por mes (30 días)</span><span id="k-mes"></span>
+<span class="muted">Subtotal</span><span id="k-sub"></span><span class="muted">IVA</span><span id="k-iva"></span></div>
+<div id="alerta" style="font-size:13px;line-height:1.5;padding:10px 12px;border-radius:8px;background:#27272A"></div>
+<button id="convertir" class="btn primary" type="button">Convertir en pedido</button>
+<button id="pdf" class="btn ghost" type="button">Imprimir / guardar PDF</button></div>
+<div style="font-size:12px;line-height:1.6;color:#52525B">Es un estimado: el valor final depende de los días reales en obra. No incluye transporte ni montaje. Supone plataformas de 32 cm de ancho y una diagonal por cara en cada cuerpo.</div>
+</aside></div>
+</div></main>
+</div>
+</body>
+</html>

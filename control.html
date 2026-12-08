@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control de andamios · Portal de andamios – Insumos y Obras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="assets/app.js" defer></script>
+</head>
+<body data-role="gerente" data-page="control">
+<div class="demo-banner">Prototipo para validación · los datos se guardan solo en este navegador</div>
+<div class="app">
+<aside class="side"></aside>
+<main><div class="wrap">
+<header class="head"><div><div class="eyebrow">Gerencia · al 8 de diciembre de 2026</div><h1>Control de andamios</h1></div>
+<label class="f" style="flex-direction:row;align-items:center;gap:10px">Obra<select style="min-width:200px"><option>1234 Wellnest</option><option>Todas las obras</option></select></label></header>
+<div class="kpis">
+<div class="kpi dark-k"><div class="l">Elementos en obra</div><div class="num" id="k-elem"></div><div class="s">9 referencias</div></div>
+<div class="kpi"><div class="l">Costo diario actual</div><div class="num" id="k-dia"></div><div class="s">antes de IVA</div></div>
+<div class="kpi"><div class="l">Acumulado del mes</div><div class="num" id="k-mes"></div><div class="s">1 al 8 de diciembre</div></div>
+<div class="kpi acc"><div class="l">Pedidos pendientes</div><div class="num" id="k-pend"></div><div class="s">por aprobar</div></div>
+</div>
+<div class="row">
+<section class="grow card" aria-label="Existencias en obra"><div class="bar"><h2>Qué tiene hoy 1234 Wellnest</h2></div>
+<div class="tbl-box"><table style="min-width:460px"><thead><tr><th>Elemento</th><th class="r">En obra</th><th class="r">Valor diario</th><th class="r">Costo por día</th></tr></thead><tbody id="stock"></tbody></table></div></section>
+<aside class="aside">
+<div class="card pad" style="border:2px solid #F2B705"><h2 style="font-size:17px;margin-bottom:6px">Pedidos pendientes</h2><div id="pend"></div><div style="font-size:12px;color:#52525B;margin-top:8px">Solo Administración puede aprobarlos.</div></div>
+<div id="movimientos" class="card pad"><h2 style="font-size:17px;margin-bottom:8px">Últimos movimientos</h2><div id="moves"></div></div>
+</aside></div>
+</div></main>
+</div>
+</body>
+</html>
