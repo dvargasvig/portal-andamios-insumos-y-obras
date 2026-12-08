@@ -36,11 +36,21 @@ Para cambiarla, calcula el SHA-256 de la nueva contraseña (por ejemplo en una t
 - El cotizador arma el despiece con tramos de 3,00 m y 1,40 m, cuerpos de 2,00 m, plataformas de 32 cm de ancho y una diagonal por cara en cada cuerpo; avisa si la altura supera 3 veces el lado menor (requiere anclaje).
 - Los nombres entre corchetes (`[Obra 2]`, `[Residente]`, `[Nombre del gerente]`…) son espacios por completar.
 
+## Avisos al celular (ntfy)
+
+Cada vez que un ingeniero envía un pedido, el portal publica una notificación en [ntfy.sh](https://ntfy.sh), un servicio gratuito de notificaciones push.
+
+1. Instala la app **ntfy** (Android o iPhone).
+2. Toca **+** y suscríbete al canal que aparece en *Admin → Obras y precios → Avisos al celular* (definido en `NTFY_TOPIC`, en `assets/app.js`).
+3. Pulsa *Enviar aviso de prueba* para comprobarlo.
+
+Como el repositorio es público, el nombre del canal es visible en el código y cualquiera que lo lea podría enviar mensajes a ese canal. Para el prototipo es aceptable; la versión final debe enviar los avisos desde un servidor (por ejemplo, por WhatsApp Business).
+
 ## Límites (es un prototipo)
 
 - No hay servidor ni base de datos: lo que se guarda (pedidos, obras, precios) queda solo en el navegador de quien lo prueba. *Admin → Restaurar datos de ejemplo* vuelve al estado inicial.
 - No hay usuarios reales: Admin usa una sola contraseña de prototipo y el acceso de Ingeniero es abierto.
-- Los avisos al celular, el envío por correo y el PDF del estado de cuenta se muestran como serían, pero no se envían ni generan de verdad.
+- Los avisos al celular sí llegan, por la app ntfy (ver abajo). El envío por correo y el PDF del estado de cuenta se muestran como serían, pero no se envían ni generan de verdad.
 
 ## Siguiente paso para la versión final
 

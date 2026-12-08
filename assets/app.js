@@ -40,6 +40,20 @@ const LIQ_NOV = [
   ['AND-008', 12, 5, 7, 196], ['AND-010', 8, 0, 8, 208], ['AND-011', 8, 0, 8, 208]
 ];
 
+/* ---------- avisos al celular (ntfy) ----------
+   Suscríbete en la app ntfy al canal NTFY_TOPIC. El nombre del canal queda visible en el código público:
+   para cambiarlo, edita NTFY_TOPIC y suscríbete al nuevo. */
+const NTFY_TOPIC = 'insumos-andamios-2d8d8956ef';
+async function avisar({ title, message, tags = ['construction'], priority = 4, page = 'liquidacion.html' }) {
+  const click = location.href.replace(/[^/]*([?#].*)?$/, page);
+  const r = await fetch('https://ntfy.sh/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify({ topic: NTFY_TOPIC, title, message, tags, priority, click })
+  });
+  if (!r.ok) throw new Error('ntfy ' + r.status);
+}
+
 /* ---------- almacenamiento local ---------- */
 function load(key, fallback) {
   try { const v = localStorage.getItem('io_' + key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
@@ -118,7 +132,12 @@ PAGES.pedido = function () {
     if (!items.length) { toast('Agrega al menos un elemento.'); return; }
     const p = { id: Date.now(), obra: $('#obra').value, tipo: $('#tipo').value, fecha: $('#fecha').value, items, estado: 'Pendiente' };
     save('pedidos', [p, ...pedidos()]);
-    toast('Pedido enviado. Administración recibe el aviso en el celular.');
+    const n = items.reduce((a, i) => a + i.qty, 0), f = p.fecha.split('-').reverse().join('/');
+    avisar({
+      title: `Nuevo pedido · ${p.obra}`,
+      message: `${p.tipo} para el ${f} · ${n} elementos\n` + items.map((i) => `${i.qty} × ${nombre(i.code)}`).join('\n')
+    }).then(() => toast('Pedido enviado. Administración recibió el aviso en el celular.'))
+      .catch(() => toast('Pedido guardado, pero no se pudo enviar el aviso al celular.'));
     renderRecent();
   });
   const renderRecent = () => {
@@ -256,6 +275,12 @@ PAGES.admin = function () {
   });
   $('#reset').addEventListener('click', () => { save('elementos', ELEMENTOS_BASE); save('obras', OBRAS_BASE); renderObras(); renderPrecios(); toast('Se restauraron los datos de ejemplo.'); });
   renderObras(); renderPrecios();
+  $('#canal').textContent = NTFY_TOPIC;
+  $('#probar').addEventListener('click', () => {
+    avisar({ title: 'Prueba · Portal de andamios', message: 'Si ves esto, los avisos de pedidos nuevos te van a llegar al celular.', tags: ['white_check_mark'], priority: 3, page: 'admin.html' })
+      .then(() => toast('Aviso de prueba enviado. Revisa la app ntfy en tu celular.'))
+      .catch(() => toast('No se pudo enviar el aviso. Revisa la conexión a internet.'));
+  });
 };
 
 PAGES.inicio = function () {
