@@ -67,12 +67,10 @@ function toast(msg) {
 
 /* ---------- menú lateral ---------- */
 const MENUS = {
-  ingeniero: { title: 'Ingeniero de obra', who: 'Ing. [Nombre del ingeniero]<br><span>1234 Wellnest</span>', links: [
-    ['pedido.html', 'Nuevo pedido'], ['cotizar.html', 'Cotizar andamio'], ['pedido.html#mis-pedidos', 'Mis pedidos']] },
-  gerente: { title: 'Gerencia', who: '[Nombre del gerente]<br><span>Solo lectura</span>', links: [
-    ['control.html', 'Control de andamios'], ['control.html#movimientos', 'Movimientos']] },
-  admin: { title: 'Administración', who: 'Daniel Vargas<br><span>Administrador</span>', links: [
-    ['liquidacion.html', 'Liquidación'], ['control.html', 'Control de andamios'], ['admin.html', 'Admin: obras y precios'], ['notificacion.html', 'Aviso en el celular']] }
+  ingeniero: { title: 'Ingeniero', who: 'Ing. [Nombre del ingeniero]<br><span>1234 Wellnest</span>', exit: 'Salir', links: [
+    ['cotizar.html', 'Cotizar andamio'], ['pedido.html', 'Nuevo pedido'], ['pedido.html#mis-pedidos', 'Mis pedidos']] },
+  admin: { title: 'Admin', who: 'Daniel Vargas<br><span>Administrador</span>', exit: 'Cerrar sesión', links: [
+    ['liquidacion.html', 'Liquidación y estados de cuenta'], ['control.html', 'Control de andamios'], ['admin.html', 'Obras y precios'], ['notificacion.html', 'Aviso en el celular']] }
 };
 function renderSide() {
   const el = $('.side'); if (!el) return;
@@ -82,8 +80,19 @@ function renderSide() {
     `<a href="${href}"${href === page ? ' class="active" aria-current="page"' : ''}>${label}</a>`).join('');
   el.innerHTML = `<a href="index.html" aria-label="Inicio del portal"><img src="assets/logo.png" alt="Insumos y Obras"></a>
     <nav aria-label="Menú principal"><div class="group">${m.title}</div>${links}
-    <div class="group">Cambiar de rol</div><a href="index.html">Volver al inicio</a></nav>
+    <div class="group">Sesión</div><a href="index.html" id="salir">${m.exit}</a></nav>
     <div class="who">${m.who}</div>`;
+  $('#salir').addEventListener('click', () => { try { sessionStorage.removeItem('io_admin'); } catch (e) {} });
+}
+
+/* ---------- acceso de Admin ----------
+   OJO: en un sitio estático la contraseña solo es una barrera de prototipo, no seguridad real.
+   Para cambiarla, reemplaza ADMIN_HASH por el SHA-256 de la nueva contraseña. */
+const ADMIN_HASH = '5ecbe1b3505b4244efdb0c5ca9995773488d61d218f45f92b1b321e8ed231ca6';
+function isAdmin() { try { return sessionStorage.getItem('io_admin') === '1'; } catch (e) { return false; } }
+async function sha256(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
 /* ---------- páginas ---------- */
@@ -249,7 +258,20 @@ PAGES.admin = function () {
   renderObras(); renderPrecios();
 };
 
+PAGES.inicio = function () {
+  if (new URLSearchParams(location.search).get('login') === 'admin') $('#error').textContent = 'Ingresa la contraseña para entrar a Admin.';
+  $('#login').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    let ok = false;
+    try { ok = (await sha256($('#clave').value)) === ADMIN_HASH; } catch (err) { $('#error').textContent = 'Este navegador no permite validar la contraseña. Abre el portal desde su enlace web.'; return; }
+    if (!ok) { $('#error').textContent = 'Contraseña incorrecta.'; $('#clave').select(); return; }
+    try { sessionStorage.setItem('io_admin', '1'); } catch (err) {}
+    location.href = 'liquidacion.html';
+  });
+};
+
 document.addEventListener('DOMContentLoaded', () => {
+  if (document.body.dataset.role === 'admin' && !isAdmin()) { location.replace('index.html?login=admin'); return; }
   renderSide();
   const p = PAGES[document.body.dataset.page]; if (p) p();
 });
