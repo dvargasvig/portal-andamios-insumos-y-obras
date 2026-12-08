@@ -16,6 +16,14 @@ async function avisar({ title, message, tags = ['construction'], priority = 4, p
   if (!r.ok) throw new Error('ntfy ' + r.status);
 }
 
+/* ---------- WhatsApp de Administración ---------- */
+const WHATSAPP = '573114655264'; // +57 311 465 5264
+function abrirWhatsApp(texto) {
+  const url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(texto);
+  const w = window.open(url, '_blank', 'noopener');
+  if (!w) location.href = url;
+}
+
 /* ---------- vacaciones colectivas ---------- */
 const VACACIONES = { desde: '2026-12-19', hasta: '2027-01-11', regreso: '2027-01-12' };
 
@@ -118,7 +126,8 @@ const remHtml = (r, conObra) => `<div class="list-item"><div><div class="b">${dm
 /* ---------- menú lateral y acceso ---------- */
 const MENUS = {
   ingeniero: { title: 'Ingeniero', who: 'Ing. de obra<br><span>' + esc(DATA.cliente) + '</span>', exit: 'Salir', links: [
-    ['cotizar.html', 'Cotizar andamio'], ['pedido.html', 'Nuevo pedido'], ['pedido.html#mis-pedidos', 'Movimientos de mi obra']] },
+    ['cotizar.html', 'Cotizar andamio'], ['pedido.html', 'Nuevo pedido'], ['pedido.html#mis-pedidos', 'Movimientos de mi obra']],
+    actions: '<a class="btn wa" href="devolucion.html">Anunciar devolución</a><a class="btn danger" href="incidente.html">Reportar un incidente</a>' },
   admin: { title: 'Admin', who: 'Daniel Vargas<br><span>Administrador</span>', exit: 'Cerrar sesión', links: [
     ['liquidacion.html', 'Liquidación y estados de cuenta'], ['control.html', 'Control de andamios'], ['admin.html', 'Obras y precios'], ['notificacion.html', 'Aviso en el celular']] }
 };
@@ -128,6 +137,7 @@ function renderSide() {
   const links = m.links.map(([href, label]) => `<a href="${href}"${href === page ? ' class="active" aria-current="page"' : ''}>${label}</a>`).join('');
   el.innerHTML = `<a href="index.html" aria-label="Inicio del portal"><img src="assets/logo.png" alt="Insumos y Obras"></a>
     <nav aria-label="Menú principal"><div class="group">${m.title}</div>${links}
+    ${m.actions ? `<div class="side-actions">${m.actions}</div>` : ''}
     <div class="group">Sesión</div><a href="index.html" id="salir">${m.exit}</a></nav>
     <div class="who">${m.who}</div>`;
   $('#salir').addEventListener('click', () => { try { sessionStorage.removeItem('io_admin'); } catch (e) {} });
@@ -392,6 +402,59 @@ PAGES.admin = function () {
     avisar({ title: 'Prueba · Portal de andamios', message: 'Si ves esto, los avisos de pedidos nuevos te van a llegar al celular.', tags: ['white_check_mark'], priority: 3, page: 'admin.html' })
       .then(() => toast('Aviso de prueba enviado. Revisa la app ntfy en tu celular.'))
       .catch(() => toast('No se pudo enviar el aviso. Revisa la conexión a internet.'));
+  });
+};
+
+PAGES.devolucion = function () {
+  const tb = $('#items');
+  $('#obra').innerHTML = opciones(obrasActivas());
+  $('#fecha').value = isoMas(isoHoy(), 1);
+  const update = () => {
+    let n = 0, pasa = false;
+    tb.querySelectorAll('input').forEach((i) => { const v = +i.value || 0; n += v; if (v > +i.dataset.max) pasa = true; });
+    $('#sum-n').textContent = n;
+    const f = $('#fecha').value, enVac = f && f >= VACACIONES.desde && f <= VACACIONES.hasta, av = $('#aviso');
+    const msgs = [];
+    if (pasa) msgs.push('Hay cantidades mayores a lo que la obra tiene hoy. Revisa antes de enviar.');
+    if (enVac) msgs.push('Esa fecha cae en vacaciones colectivas; la recogida se programa desde el 12 de enero de 2027.');
+    av.style.display = msgs.length ? 'block' : 'none'; av.textContent = msgs.join(' ');
+  };
+  const pintar = () => {
+    const ex = existencias($('#obra').value);
+    const filas = elementos().filter((e) => ex[e.code] > 0);
+    tb.innerHTML = filas.map((e) => `<tr><td>${esc(e.name)}</td><td class="r code">${ex[e.code]}</td>
+      <td class="r"><input class="qty" type="number" min="0" max="${ex[e.code]}" value="0" data-code="${e.code}" data-max="${ex[e.code]}" aria-label="Devolver ${esc(e.name)}"></td></tr>`).join('')
+      || '<tr><td colspan="3" class="code">Esta obra no tiene equipo registrado hoy.</td></tr>';
+    tb.querySelectorAll('input').forEach((i) => i.addEventListener('input', update));
+    update();
+  };
+  $('#obra').addEventListener('change', pintar); $('#fecha').addEventListener('input', update);
+  pintar();
+  $('#enviar').addEventListener('click', () => {
+    const items = [...tb.querySelectorAll('input')].filter((i) => +i.value > 0).map((i) => `• ${i.value} × ${elem(i.dataset.code).name}`);
+    if (!items.length) { toast('Escribe cuántos elementos vas a devolver.'); return; }
+    const total = [...tb.querySelectorAll('input')].reduce((a, i) => a + (+i.value || 0), 0);
+    const texto = ['📦 *ANUNCIO DE DEVOLUCIÓN*', '', `*Obra:* ${$('#obra').value}`, `*Fecha de devolución:* ${dmy($('#fecha').value)}`,
+      `*Motivo:* ${$('#motivo').value}`, $('#quien').value.trim() ? `*Entrega:* ${$('#quien').value.trim()}` : '', '',
+      `*Elementos (${total}):*`, ...items, $('#obs').value.trim() ? `\n*Observaciones:* ${$('#obs').value.trim()}` : '',
+      '', '_Enviado desde el Portal de andamios_'].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n');
+    abrirWhatsApp(texto);
+  });
+};
+
+PAGES.incidente = function () {
+  $('#obra').innerHTML = opciones(obrasActivas());
+  $('#enviar').addEventListener('click', () => {
+    const desc = $('#desc').value.trim();
+    if (!desc) { $('#error').textContent = 'Cuenta brevemente qué pasó antes de enviar.'; $('#desc').focus(); return; }
+    $('#error').textContent = '';
+    const ahora = new Date();
+    const texto = ['🚨 *REPORTE DE INCIDENTE*', '', `*Urgencia:* ${$('#urgencia').value}`, `*Tipo:* ${$('#tipo').value}`, `*Obra:* ${$('#obra').value}`,
+      `*Fecha y hora:* ${dmy(isoHoy())} ${pad(ahora.getHours())}:${pad(ahora.getMinutes())}`,
+      $('#quien').value.trim() ? `*Reporta:* ${$('#quien').value.trim()}` : '', '', `*Qué pasó:*`, desc,
+      $('#elems').value.trim() ? `\n*Elementos afectados:* ${$('#elems').value.trim()}` : '', '', '_Enviado desde el Portal de andamios_']
+      .filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n');
+    abrirWhatsApp(texto);
   });
 };
 

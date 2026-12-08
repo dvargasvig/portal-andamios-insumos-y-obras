@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reportar un incidente · Portal de andamios – Insumos y Obras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=4">
+<script src="assets/data.js?v=4" defer></script>
+<script src="assets/app.js?v=4" defer></script>
+</head>
+<body data-role="ingeniero" data-page="incidente">
+<div class="demo-banner">Prototipo para validación · datos del control al <span class="as-of"></span></div>
+<div class="app">
+<aside class="side"></aside>
+<main><div class="wrap">
+<header><div class="eyebrow" style="color:#B91C1C;font-weight:600">Ingeniero · reporte urgente</div><h1>Reportar un incidente</h1>
+<p class="lead">Avisa de inmediato a Administración cualquier accidente, daño, pérdida o andamio inseguro. Al enviar se abre WhatsApp con el reporte listo.</p></header>
+<div role="note" style="display:flex;gap:12px;align-items:flex-start;background:#FEE2E2;border:1px solid #FCA5A5;border-radius:12px;padding:14px 18px;font-size:14px;line-height:1.55;color:#7F1D1D">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" stroke-width="2" aria-hidden="true" style="flex:0 0 22px"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18h.01"/></svg>
+<div><b>Si hay personas heridas, llama primero a la línea de emergencias 123</b> y aleja a todos del andamio. Después envía este reporte.</div></div>
+<div class="row">
+<section class="grow card pad" style="display:flex;flex-direction:column;gap:18px" aria-label="Datos del incidente">
+<div class="fields">
+<label class="f">Obra<select id="obra"></select></label>
+<label class="f">Tipo de incidente<select id="tipo"><option>Accidente con personas</option><option>Andamio inestable o mal armado</option><option>Daño de equipo</option><option>Pérdida o robo de equipo</option><option>Otro</option></select></label>
+<label class="f">¿Qué tan urgente es?<select id="urgencia"><option>Urgente: hay riesgo ahora</option><option>Importante: hoy mismo</option><option>Puede esperar</option></select></label>
+<label class="f">Quién reporta<input id="quien" type="text" placeholder="Nombre y celular"></label>
+</div>
+<label class="f">Qué pasó<textarea id="desc" rows="5" required placeholder="Cuenta qué pasó, dónde (piso, fachada, zona) y si hay elementos dañados o perdidos."></textarea></label>
+<label class="f">Elementos afectados (opcional)<input id="elems" type="text" placeholder="Ej.: 2 verticales 2 m dobladas, 1 plataforma 3 m"></label>
+</section>
+<aside class="aside">
+<div class="dark"><div class="muted" style="font-size:13px">El reporte llega a</div>
+<div style="font-size:18px;font-weight:700">Administración Insumos y Obras</div>
+<div id="error" role="alert" style="font-size:13px;color:#FCA5A5;min-height:18px"></div>
+<button id="enviar" class="btn danger" type="button">Reportar incidente por WhatsApp</button>
+<div class="muted" style="font-size:12px;line-height:1.5">Se abre WhatsApp con el reporte escrito. Si puedes, adjunta fotos en el mismo chat.</div></div>
+</aside></div>
+</div></main>
+</div>
+</body>
+</html>

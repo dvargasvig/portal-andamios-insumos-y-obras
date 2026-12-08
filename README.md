@@ -9,7 +9,7 @@ Al entrar, `index.html` muestra dos accesos:
 | Acceso | Pantallas | Qué puede hacer |
 | --- | --- | --- |
 | **ADMIN** (con contraseña) | `liquidacion.html`, `control.html`, `admin.html`, `notificacion.html` | Aprobar o rechazar pedidos, liquidar por periodo y ver estados de cuenta, ver el control de andamios por obra, agregar obras, cambiar precios y configurar los avisos al celular |
-| **INGENIERO** | `cotizar.html`, `pedido.html` | Cotizar un andamio por medidas (largo, ancho, altura, días) y saber cuánto sale, convertir la cotización en pedido y pedir entregas o devoluciones |
+| **INGENIERO** | `cotizar.html`, `pedido.html`, `devolucion.html`, `incidente.html` | Cotizar un andamio por medidas y saber cuánto sale, pedir entregas o devoluciones, **anunciar una devolución** y **reportar un incidente** (estos dos abren WhatsApp con el mensaje listo para Administración) |
 
 ## Cómo verlo
 
@@ -34,6 +34,10 @@ Para cambiarla, calcula el SHA-256 de la nueva contraseña (por ejemplo en una t
 Los datos vienen del Excel de control (`Control_Andamios_2026.xlsx`) y están en `assets/data.js`: 7 obras, 14 elementos con precio e inventario, precios especiales de Surco y todos los movimientos de entregas y devoluciones. El portal recalcula existencias, costo diario, facturación y estados de cuenta con la misma regla del Excel (al 1–18 de diciembre de 2026 da $10.565.600 antes de IVA, igual que la hoja Facturación).
 
 Para actualizarlo, se reemplaza `assets/data.js` con los datos nuevos del Excel. Los teléfonos de los residentes no se publican.
+
+## WhatsApp de Administración
+
+*Anunciar devolución* (verde) y *Reportar un incidente* (rojo) están en el menú del ingeniero. Arman el mensaje con la obra, la fecha y los detalles, y abren WhatsApp hacia el número de Administración (`WHATSAPP` en `assets/app.js`). El número queda visible en el código público.
 
 ## Recordatorio de vacaciones
 
@@ -70,6 +74,8 @@ Base de datos con obras, elementos, precios por obra y movimientos; usuarios con
 ```
 index.html            Entrada: ADMIN (contraseña) o INGENIERO
 pedido.html           Ingeniero · Nuevo pedido
+devolucion.html       Ingeniero · Anunciar devolución (WhatsApp)
+incidente.html        Ingeniero · Reportar un incidente (WhatsApp)
 cotizar.html          Ingeniero · Cotizar andamio
 control.html          Admin · Control de andamios
 liquidacion.html      Administración · Liquidación y estado de cuenta
