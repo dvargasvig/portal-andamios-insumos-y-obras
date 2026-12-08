@@ -3,37 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin · Portal de andamios – Insumos y Obras</title>
+<title>Obras y precios · Portal de andamios – Insumos y Obras</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
 <script>try{if(sessionStorage.getItem("io_admin")!=="1")document.documentElement.style.visibility="hidden"}catch(e){document.documentElement.style.visibility="hidden"}</script>
+<script src="assets/data.js" defer></script>
 <script src="assets/app.js" defer></script>
 </head>
 <body data-role="admin" data-page="admin">
-<div class="demo-banner">Prototipo para validación · los datos se guardan solo en este navegador</div>
+<div class="demo-banner">Prototipo para validación · datos del control al <span class="as-of"></span></div>
 <div class="app">
 <aside class="side"></aside>
 <main><div class="wrap">
-<header class="head"><div><div class="eyebrow">Solo para el administrador</div><h1>Admin</h1>
-<p class="lead">Lo que cambies aquí se aplica de inmediato en pedidos, cotizaciones y liquidaciones.</p></div>
-<button id="reset" class="btn" type="button">Restaurar datos de ejemplo</button></header>
+<header class="head"><div><div class="eyebrow">Solo para el administrador</div><h1>Obras y precios</h1>
+<p class="lead">Lo que cambies aquí se aplica de inmediato en pedidos, cotizaciones y liquidaciones de este navegador.</p></div>
+<button id="reset" class="btn" type="button">Volver a los datos del Excel</button></header>
 <section class="card" aria-label="Obras"><div class="bar"><h2>Obras</h2><span id="n-obras" style="font-size:13px;color:#52525B"></span></div>
 <div class="fields" style="padding:18px 24px;background:#FAFAF8;border-bottom:1px solid #E4E4E7">
 <label class="f">Nombre de la obra<input id="o-name" type="text" placeholder="Ej.: Torre Norte"></label>
-<label class="f">Dirección<input id="o-addr" type="text" placeholder="Calle, ciudad"></label>
-<label class="f">Residente<input id="o-res" type="text" placeholder="Nombre y celular"></label>
+<label class="f">Residente<input id="o-res" type="text" placeholder="Nombre"></label>
+<label class="f">Fecha de inicio<input id="o-ini" type="date"></label>
 <label class="f">Descuento general (%)<input id="o-disc" type="number" min="0" max="100" placeholder="0"></label>
 <button id="add-obra" class="btn black" type="button">+ Agregar obra</button></div>
-<div class="tbl-box"><table style="min-width:680px"><thead><tr><th>Obra</th><th>Residente</th><th>Precios</th><th>Estado</th><th class="r">Cambiar estado</th></tr></thead><tbody id="obras"></tbody></table></div></section>
-<section class="card" aria-label="Precios"><div class="bar"><h2>Precios e inventario</h2><button id="guardar" class="btn primary" type="button">Guardar precios</button></div>
-<div class="tbl-box"><table style="min-width:560px"><thead><tr><th>Código</th><th>Elemento</th><th class="r">Valor diario (COP)</th><th class="r">Inventario total</th></tr></thead><tbody id="precios"></tbody></table></div>
-<div class="foot">Un cambio de precio aplica desde la fecha en que se guarda; lo ya liquidado no se recalcula (en la versión final).</div></section>
-<section class="row" aria-label="Usuarios y avisos">
-<div class="grow card"><div class="bar"><h2>Usuarios</h2><button class="btn" type="button" onclick="toast('En la versión final se envía una invitación por correo.')">+ Invitar usuario</button></div>
-<div class="list-item" style="padding:12px 24px"><div><div class="b">Daniel Vargas</div><div class="code">Todo el portal</div></div><span class="chip">Administrador</span></div>
-<div class="list-item" style="padding:12px 24px"><div><div class="b">[Gerente]</div><div class="code">Todas las obras · solo lectura</div></div><span class="chip">Gerente</span></div>
-<div class="list-item" style="padding:12px 24px"><div><div class="b">Ing. [Nombre]</div><div class="code">1234 Wellnest · pedidos y cotizaciones</div></div><span class="chip">Ingeniero</span></div></div>
+<div class="tbl-box"><table style="min-width:760px"><thead><tr><th>Obra</th><th>Residente</th><th>Inicio</th><th class="r">En obra</th><th class="r">Costo diario</th><th>Precios</th><th class="r">Estado</th></tr></thead><tbody id="obras"></tbody></table></div></section>
+<section class="card" aria-label="Precios"><div class="bar"><h2>Precios de lista e inventario</h2><button id="guardar" class="btn primary" type="button">Guardar cambios</button></div>
+<div class="tbl-box"><table style="min-width:620px"><thead><tr><th>Código</th><th>Elemento</th><th class="r">Valor diario (COP)</th><th class="r">Inventario total</th><th class="r">En bodega</th></tr></thead><tbody id="precios"></tbody></table></div>
+<div class="foot" id="esp-nota"></div></section>
+<section class="row" aria-label="Avisos">
+<div class="grow card pad" style="font-size:14px;line-height:1.6;color:#3F3F46"><h2 style="font-size:17px;margin-bottom:6px;color:#18181B">Cliente</h2><div id="cli"></div></div>
 <div class="aside"><div class="dark"><h2 style="font-size:17px">Avisos al celular</h2>
 <p style="margin:0;font-size:14px;line-height:1.6;color:#D4D4D8">Cada pedido nuevo llega como notificación a la app <b>ntfy</b>.</p>
 <ol style="margin:0;padding-left:18px;font-size:14px;line-height:1.7;color:#D4D4D8"><li>Instala <b>ntfy</b> en tu celular (Play Store o App Store).</li><li>Toca <b>+</b> y suscríbete a este canal:</li></ol>

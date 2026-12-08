@@ -118,3 +118,11 @@ tr.total td { border-top: 2px solid var(--ink); font-weight: 700; }
   main { padding: 28px 18px; }
   h1 { font-size: 28px; }
 }
+
+/* Recordatorio de vacaciones */
+.vacaciones { display: flex; gap: 14px; align-items: flex-start; background: #FFF7DB; border: 1px solid #F2B705; border-left-width: 1px; border-radius: 12px; padding: 16px 20px; }
+.vacaciones[hidden] { display: none; }
+.vac-icon { flex: 0 0 40px; height: 40px; border-radius: 10px; background: var(--accent); display: flex; align-items: center; justify-content: center; }
+.vac-t { font-weight: 700; font-size: 16px; margin-bottom: 4px; }
+.vac-d { font-size: 14px; line-height: 1.55; color: #3F3F46; }
+@media print { .side, .demo-banner, .vacaciones, #pendientes, button { display: none !important; } main { padding: 0; } }

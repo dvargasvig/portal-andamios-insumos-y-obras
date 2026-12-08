@@ -7,20 +7,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
+<script src="assets/data.js" defer></script>
 <script src="assets/app.js" defer></script>
 </head>
 <body data-role="" data-page="inicio">
-<div class="demo-banner">Prototipo para validación · los datos se guardan solo en este navegador</div>
-<main style="padding:56px 24px"><div class="wrap" style="max-width:920px">
+<div class="demo-banner">Prototipo para validación · datos del control al <span class="as-of"></span></div>
+<main style="padding:48px 24px"><div class="wrap" style="max-width:920px">
 <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px">
 <img src="assets/logo.png" alt="Insumos y Obras" style="width:150px;border-radius:6px">
 <div class="eyebrow" style="margin:0">Alquiler de andamios</div>
 <h1>Portal de andamios</h1>
 <p class="lead" style="margin:0">¿Cómo quieres ingresar?</p>
 </div>
-
+<div class="vacaciones" hidden></div>
 <div class="roles" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
-
 <section class="dark" aria-labelledby="t-admin" style="padding:28px">
 <div class="muted" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase">Acceso con contraseña</div>
 <h2 id="t-admin" style="font-size:30px">ADMIN</h2>
@@ -32,7 +32,6 @@
 <button class="btn primary" type="submit">Ingresar como Admin</button>
 </form>
 </section>
-
 <section class="card" aria-labelledby="t-ing" style="padding:28px;display:flex;flex-direction:column;gap:14px">
 <div class="eyebrow" style="margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase">Para las obras</div>
 <h2 id="t-ing" style="font-size:30px">INGENIERO</h2>
@@ -40,7 +39,6 @@
 <ul style="margin:0;padding-left:18px;line-height:1.8;font-size:14px"><li>Cotizar andamio</li><li>Nuevo pedido</li><li>Mis pedidos</li></ul>
 <a class="btn black" href="cotizar.html" style="margin-top:auto">Ingresar como Ingeniero</a>
 </section>
-
 </div>
 </div></main>
 </body>

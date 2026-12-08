@@ -29,9 +29,18 @@ La contraseña se valida en el navegador comparando su huella SHA-256 con `ADMIN
 
 Para cambiarla, calcula el SHA-256 de la nueva contraseña (por ejemplo en una terminal: `printf 'NuevaClave' | shasum -a 256`) y reemplaza el valor de `ADMIN_HASH`.
 
+## Datos
+
+Los datos vienen del Excel de control (`Control_Andamios_2026.xlsx`) y están en `assets/data.js`: 7 obras, 14 elementos con precio e inventario, precios especiales de Surco y todos los movimientos de entregas y devoluciones. El portal recalcula existencias, costo diario, facturación y estados de cuenta con la misma regla del Excel (al 1–18 de diciembre de 2026 da $10.565.600 antes de IVA, igual que la hoja Facturación).
+
+Para actualizarlo, se reemplaza `assets/data.js` con los datos nuevos del Excel. Los teléfonos de los residentes no se publican.
+
+## Recordatorio de vacaciones
+
+La página de inicio muestra el aviso de vacaciones colectivas (19 de diciembre de 2026 al 11 de enero de 2027, regreso el 12 de enero) y desaparece solo después del regreso. Las fechas están en `VACACIONES`, en `assets/app.js`. Si un ingeniero pide para una fecha dentro de las vacaciones, el pedido le avisa que se atiende al regreso.
+
 ## Datos y reglas del prototipo
 
-- Precios de lista de los 11 elementos (valor diario por elemento) y movimientos reales de la obra 1234 Wellnest de noviembre de 2026.
 - Cobro por valor diario por elemento; se cobra el día de entrega y el de devolución. IVA 19 %.
 - El cotizador arma el despiece con tramos de 3,00 m y 1,40 m, cuerpos de 2,00 m, plataformas de 32 cm de ancho y una diagonal por cara en cada cuerpo; avisa si la altura supera 3 veces el lado menor (requiere anclaje).
 - Los nombres entre corchetes (`[Obra 2]`, `[Residente]`, `[Nombre del gerente]`…) son espacios por completar.
@@ -67,6 +76,7 @@ liquidacion.html      Administración · Liquidación y estado de cuenta
 admin.html            Administración · Obras, precios y usuarios
 notificacion.html     Administración · Así llega el aviso al celular
 assets/styles.css     Estilos
-assets/app.js         Datos de ejemplo, cálculo del despiece y lógica de las pantallas
+assets/data.js        Datos del Excel de control (obras, elementos, precios, movimientos)
+assets/app.js         Cálculos (existencias, liquidación, despiece) y lógica de las pantallas
 assets/logo.png       Logo de Insumos y Obras
 ```
